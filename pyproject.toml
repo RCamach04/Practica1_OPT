@@ -1,7 +1,7 @@
 [project]
-name = "practica1-opt"
+name = "oea-practica1"
 version = "0.1.0"
-description = "Add your description here"
+description = "Práctica 1 de Optimización Exacta y Aproximada (UPM)"
 readme = "README.md"
 authors = [
     { name = "RCamach04", email = "rubencamachor2004@gmail.com" }
