@@ -61,7 +61,8 @@ class Player(ABC):
             player's payoff, and the second value is the opponent's payoff.
         """
         assert len(self.history) == len(opponent.history), (
-            f"Histories have unequal lengths: {len(self.history)} vs {len(opponent.history)}"
+            f"Histories have unequal lengths: {len(self.history)} vs "
+            f"{len(opponent.history)}"
         )
 
         score_self: float = 0.0
@@ -188,7 +189,7 @@ class StatisticalPlayer(Player):
         return D
 
 
-# GRUPO 3: Jorge Camacho Mejías, Rubén Camacho Rodríguez
+# GRUPO 3: Jorge Camacho Mejias, Rubén Camacho Rodríguez
 class SantaClaus(Player):
     """
     Santa Claus: estrategia generosa que intenta maximizar la cooperación.
@@ -200,11 +201,13 @@ class SantaClaus(Player):
 
      1. Hay ruido: en una partida cada jugador puede cometer errores. Contra TFT,
         un solo error provoca una cadena de venganzas (C/D alternadas o D/D) que
-        destruye la cooperación. Por eso hay que tratar de distinguir errores de traiciones.
+        destruye la cooperación. Por eso hay que tratar de distinguir errores de
+        traiciones.
 
      2. La cooperación mutua es lo mejor a largo plazo, pero un rival que no castiga
         es muy rentable de explotar. Como en la fase evolutiva la población crece en
-        proporción a los puntos (no a ganar al rival), explotar a quien se deja es útil.
+        proporción a los puntos (no a ganar al rival), explotar a quien se deja
+        es útil.
 
     Funcionamiento -- Tres pilares
     ---------------------------------
@@ -220,8 +223,8 @@ class SantaClaus(Player):
         venganza provocadas por el ruido, y con 0.6 (por encima del límite)
         también; entre 0.2 y 0.45 las diferencias están dentro del ruido.
 
-     B) Reacción ante errores propios: En 'self.intended' guardamos la acción que quisimos jugar; si no coincide con
-        'self.history', fue un error. Si por error desertamos, el rival
+     B) Reacción ante errores propios: en 'self.intended' guardamos la acción
+        que quisimos jugar; si no coincide con 'self.history', fue un error. Si por error desertamos, el rival
         posiblemente nos castigará en la ronda siguiente: aceptamos el
         castigo sin vengarlo, y se intenta recuperar la cooperación en la ronda
         siguiente en lugar de entrar en un bucle de venganzas.
